@@ -1,0 +1,7 @@
+task_id,name,predecessors,optimistic,most_likely,pessimistic,cost_fixed,cost_per_day
+A,,,3,3,3,,
+B,,A,4,4,4,,
+C,,A,2,2,2,,
+D,,B;C,5,5,5,,
+E,,C,2,2,2,,
+F,,D;E,1,1,1,,

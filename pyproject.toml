@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schedule-risk-simulator"
+version = "0.1.0"
+description = "Turn a task list with three-point estimates into the probability of hitting your deadline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kevin Vasilescu" }]
+keywords = ["monte-carlo", "critical-path-method", "pert", "schedule-risk", "project-management"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Scheduling",
+]
+dependencies = ["numpy>=1.26", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "build"]
+
+[project.scripts]
+riskplan = "schedule_risk.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/schedule_risk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
